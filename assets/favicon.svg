@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A4385"/>
+      <stop offset="1" stop-color="#0E63B3"/>
+    </linearGradient>
+    <path id="ray" d="M-3.4-12.4 0-21.5 3.4-12.4Z" fill="#F58220"/>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="translate(32 27)">
+    <use href="#ray"/>
+    <use href="#ray" transform="rotate(45)"/>
+    <use href="#ray" transform="rotate(90)"/>
+    <use href="#ray" transform="rotate(135)"/>
+    <use href="#ray" transform="rotate(180)"/>
+    <use href="#ray" transform="rotate(225)"/>
+    <use href="#ray" transform="rotate(270)"/>
+    <use href="#ray" transform="rotate(315)"/>
+    <circle r="13.2" fill="#FFC93C"/>
+    <circle r="5.6" fill="#FFF6E6"/>
+  </g>
+  <path d="M0 45c10-6 21 6 32 0s22 6 32 0v19H0Z" fill="#1B86D3"/>
+  <path d="M0 53c10-6 22 6 33 0 11-5 20 4 31 0v11H0Z" fill="#F2F9FE"/>
+</svg>

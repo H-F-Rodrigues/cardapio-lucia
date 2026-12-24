@@ -94,19 +94,22 @@
   function buildCombo(cat) {
     var combo = el('div', 'combo');
 
+    var box = el('div', 'combo__box');
+
+    var label = el('p', 'combo__label');
+    label.appendChild(svgIcon('ic-basket', 'combo__label-icon'));
+    label.appendChild(document.createTextNode('O combo vem com'));
+    box.appendChild(label);
+
     var ingredients = el('ul', 'combo__ingredients');
-    ingredients.setAttribute('aria-label', 'Itens do combo');
-    cat.composicao.forEach(function (nome, index) {
+    ingredients.setAttribute('aria-label', 'O combo vem com');
+    cat.composicao.forEach(function (nome) {
       var li = el('li', 'combo__ingredient');
-      if (index > 0) {
-        var plus = el('span', 'combo__plus', '+');
-        plus.setAttribute('aria-hidden', 'true');
-        li.appendChild(plus);
-      }
       li.appendChild(el('span', 'combo__chip', nome));
       ingredients.appendChild(li);
     });
-    combo.appendChild(ingredients);
+    box.appendChild(ingredients);
+    combo.appendChild(box);
 
     var priceWrap = el('div', 'combo__price');
     cat.precos.forEach(function (preco) {

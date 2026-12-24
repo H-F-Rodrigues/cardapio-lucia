@@ -741,37 +741,59 @@ svg {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 16px;
-  padding: 14px 0 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 0 8px;
+}
+
+.combo__box {
+  width: 100%;
+  max-width: 304px;
+  padding: 12px 12px 13px;
+  border: 1px dashed #F0CF99;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.combo__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--laranja-700);
+}
+
+.combo__label-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--laranja);
 }
 
 .combo__ingredients {
   display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 8px 8px;
-  align-items: center;
-  justify-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .combo__ingredient {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.combo__plus {
-  margin-left: 2px;
-  font-family: var(--fonte-titulo);
-  font-weight: 800;
-  font-size: 1.05rem;
-  line-height: 1;
-  color: var(--laranja);
+  display: flex;
+  min-width: 0;
 }
 
 .combo__chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  padding: 8px 13px;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px 9px;
   border-radius: 999px;
   border: 1px solid #FFDDA6;
   background: var(--branco);
@@ -779,16 +801,18 @@ svg {
   font-size: .95rem;
   font-weight: 700;
   line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
   box-shadow: 0 2px 4px rgba(184, 86, 11, .06);
 }
 
 .combo__price {
   display: flex;
   align-items: center;
-  margin-top: auto;
+  justify-content: center;
 }
 
-.price--destaque {
+.price.price--destaque {
   padding: 11px 22px 10px;
   border: 0;
   border-radius: 16px;
@@ -798,7 +822,7 @@ svg {
   box-shadow: 0 14px 22px -10px rgba(201, 23, 34, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
 
-.price--destaque .price__currency {
+.price.price--destaque .price__currency {
   font-size: .55em;
   opacity: .9;
 }
@@ -1079,14 +1103,34 @@ svg {
     font-size: .58em;
   }
 
-  .price--destaque {
+  .price.price--destaque {
     padding: 10px 18px 9px;
     font-size: 1.55rem;
   }
 
+  .combo {
+    gap: 12px;
+    padding: 10px 0 6px;
+  }
+
+  .combo__box {
+    padding: 10px 9px 11px;
+  }
+
+  .combo__label {
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: .68rem;
+  }
+
+  .combo__label-icon {
+    width: 14px;
+    height: 14px;
+  }
+
   .combo__chip {
-    padding: 7px 11px;
-    font-size: .9rem;
+    padding: 7px 8px 8px;
+    font-size: .86rem;
   }
 
   .flavors {
@@ -1172,7 +1216,27 @@ svg {
   }
 
   .combo {
+    gap: 16px;
     padding: 16px 0 14px;
+  }
+
+  .combo__box {
+    padding: 14px 14px 15px;
+  }
+
+  .combo__label {
+    margin-bottom: 12px;
+    font-size: .75rem;
+  }
+
+  .combo__label-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .combo__chip {
+    padding: 9px 12px 10px;
+    font-size: 1rem;
   }
 
   .hero {
@@ -1462,12 +1526,8 @@ svg {
 
   .combo {
     justify-content: center;
-    gap: 22px;
+    gap: 20px;
     padding: 16px 0 10px;
-  }
-
-  .combo__price {
-    margin-top: 0;
   }
 
   /* Hot Dog é o único item do cartão: ganha mais presença para
